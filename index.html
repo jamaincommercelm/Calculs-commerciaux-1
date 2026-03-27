@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Calculs commerciaux – Mode examen</title>
+
+<style>
+body { font-family: Arial; max-width: 900px; margin: auto; }
+table { border-collapse: collapse; width: 100%; margin-top: 15px; }
+td, th { border: 1px solid #ccc; padding: 8px; }
+input { width: 110px; padding: 4px; }
+button { padding: 10px 15px; margin-top: 10px; cursor: pointer; }
+#result { font-weight: bold; margin-top: 15px; font-size: 18px; }
+</style>
+
+</head>
+
+<body>
+
+<h2>Calculs commerciaux – Mode examen</h2>
+
+<p><strong>Consigne :</strong> Compléter toutes les valeurs puis valider.</p>
+<p><strong>Tentatives restantes :</strong> <span id="tries">3</span></p>
+
+<table>
+<tr><th>Calcul</th><th>Réponse</th></tr>
+
+<tr><td>Remise</td><td><input id="r1"></td></tr>
+<tr><td>Prix d’achat net</td><td><input id="r2"></td></tr>
+<tr><td>Frais</td><td><input id="r3"></td></tr>
+<tr><td>Coût d’achat HT</td><td><input id="r4"></td></tr>
+<tr><td>TVA déductible</td><td><input id="r5"></td></tr>
+<tr><td>Coût d’achat TTC</td><td><input id="r6"></td></tr>
+<tr><td>TVA collectée</td><td><input id="r7"></td></tr>
+<tr><td>Prix de vente TTC</td><td><input id="r8"></td></tr>
+<tr><td>Coefficient multiplicateur</td><td><input id="r9"></td></tr>
+<tr><td>Marge commerciale</td><td><input id="r10"></td></tr>
+<tr><td>Taux de marge (%)</td><td><input id="r11"></td></tr>
+<tr><td>Taux de marque (%)</td><td><input id="r12"></td></tr>
+
+</table>
+
+<button onclick="check()">Valider</button>
+
+<p id="result"></p>
+
+<script>
+let tries = 3;
+
+function normalize(val) {
+  return val.replace(",", ".").replace(" ", "").trim();
+}
+
+function check() {
+
+  if (tries <= 0) return;
+
+  tries--;
+  document.getElementById("tries").textContent = tries;
+
+  const answers = {
+    r1: ["40.85"],
+    r2: ["980.39"],
+    r3: ["19.61"],
+    r4: ["1000"],
+    r5: ["200"],
+    r6: ["1200"],
+    r7: ["250"],
+    r8: ["1500"],
+    r9: ["1.5"],
+    r10: ["250"],
+    r11: ["25"],
+    r12: ["20"]
+  };
+
+  let score = 0;
+
+  for (let id in answers) {
+    let val = normalize(document.getElementById(id).value);
+    if (answers[id].includes(val)) {
+      score++;
+    }
+  }
+
+  document.getElementById("result").textContent =
+    "Score final : " + score + " / 12";
+
+  if (tries === 0) {
+    document.getElementById("result").textContent += " ❌ Tentatives épuisées";
+
+    let inputs = document.querySelectorAll("input");
+    inputs.forEach(i => i.disabled = true);
+
+    document.querySelector("button").disabled = true;
+  }
+}
+</script>
+
+</body>
+</html>
